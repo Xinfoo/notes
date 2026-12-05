@@ -109,6 +109,101 @@ function installAppearanceSync() {
   schedule()
 }
 
+function syncLocalOutlineActive(menu: HTMLElement) {
+  const links = Array.from(
+    menu.querySelectorAll<HTMLAnchorElement>('a.outline-link')
+  )
+  if (!links.length) return
+
+  const entries = links
+    .map((link) => {
+      const hash = link.getAttribute('href') ?? ''
+      if (!hash.startsWith('#')) return null
+      let id: string
+      try {
+        id = decodeURIComponent(hash.slice(1))
+      } catch {
+        id = hash.slice(1)
+      }
+      const el = document.getElementById(id)
+      if (!el) return null
+      const top = el.getBoundingClientRect().top
+      const scrollMarginTop =
+        Number.parseFloat(getComputedStyle(el).scrollMarginTop) || 0
+      return { link, hash, top, scrollMarginTop }
+    })
+    .filter((entry): entry is NonNullable<typeof entry> => entry !== null)
+    .sort((a, b) => a.top - b.top)
+
+  let activeLink: HTMLAnchorElement | null = null
+
+  if (entries.length) {
+    const isBottom =
+      window.scrollY + window.innerHeight >=
+      document.documentElement.scrollHeight - 2
+
+    if (isBottom) {
+      activeLink = entries.at(-1)?.link ?? null
+    } else if (window.scrollY < 1) {
+      if (location.hash) {
+        let currentHash = location.hash
+        try {
+          currentHash = decodeURIComponent(location.hash)
+        } catch {
+          // Keep raw hash if malformed.
+        }
+        activeLink =
+          entries.find((e) => {
+            try {
+              return decodeURIComponent(e.hash) === currentHash
+            } catch {
+              return e.hash === currentHash
+            }
+          })?.link ?? null
+      }
+    } else {
+      for (const entry of entries) {
+        if (entry.top > entry.scrollMarginTop + 4) break
+        activeLink = entry.link
+      }
+    }
+  }
+
+  for (const link of links) {
+    link.classList.toggle('active', link === activeLink)
+  }
+
+  if (activeLink) {
+    window.requestAnimationFrame(() => {
+      activeLink.scrollIntoView({ block: 'nearest' })
+    })
+  }
+}
+
+function installLocalOutlineActive() {
+  if (typeof window === 'undefined') return
+  if (document.documentElement.dataset.mdLocalOutline === 'on') return
+  document.documentElement.dataset.mdLocalOutline = 'on'
+
+  const findMenu = (node: Node): HTMLElement | null => {
+    if (!(node instanceof HTMLElement)) return null
+    if (node.matches('.VPLocalNavOutlineDropdown .items')) return node
+    return node.querySelector<HTMLElement>('.VPLocalNavOutlineDropdown .items')
+  }
+
+  new MutationObserver((mutations) => {
+    for (const mutation of mutations) {
+      for (const node of mutation.addedNodes) {
+        const menu = findMenu(node)
+        if (menu) {
+          syncLocalOutlineActive(menu)
+          return
+        }
+      }
+    }
+  }).observe(document.body, { childList: true, subtree: true })
+}
+
 export default {
   extends: DefaultTheme,
   Layout,
@@ -116,5 +211,6 @@ export default {
     app.component('NoteIndex', NoteIndex)
     installRipple()
     installAppearanceSync()
+    installLocalOutlineActive()
   }
 } satisfies Theme
