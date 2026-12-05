@@ -842,35 +842,161 @@ mjx-container[jax='SVG'][display='true'] {
  * -------------------------------------------------------------------------- */
 
 .VPDocAsideOutline .content {
-  border-left: 0;
-  padding-left: 12px;
-}
-
-.VPDocAsideOutline .outline-title {
-  color: var(--md-sys-color-on-surface-variant);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.5px;
-  line-height: 16px;
-}
-
-.VPDocAsideOutline .outline-link {
-  padding: 6px 0;
-  color: var(--md-sys-color-on-surface-variant);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.VPDocAsideOutline .outline-link:hover,
-.VPDocAsideOutline .outline-link.active {
-  color: var(--md-sys-color-primary);
+  border-inline-start: 0;
+  padding-inline-start: 0;
 }
 
 .VPDocAsideOutline .outline-marker {
-  left: 0;
-  width: 3px;
-  border-radius: 3px;
-  background-color: var(--md-sys-color-primary);
+  display: none;
+}
+
+.VPDocAsideOutline .outline-title {
+  padding: 0 12px 8px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+}
+
+.VPDocAsideOutline .VPDocOutlineItem.nested,
+.VPLocalNavOutlineDropdown .VPDocOutlineItem.nested {
+  padding-inline: 12px 0;
+}
+
+.VPDocAsideOutline .outline-link {
+  margin: 2px 0;
+  padding: 6px 12px;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  transition:
+    color var(--md-sys-motion-duration-short4)
+      var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short4)
+      var(--md-sys-motion-easing-standard);
+}
+
+.VPDocAsideOutline .outline-link:hover {
+  color: var(--md-sys-color-on-surface);
+}
+
+.VPDocAsideOutline .outline-link.active,
+.VPDocAsideOutline .outline-link.active:hover {
+  color: var(--md-sys-color-on-secondary-container);
+  background-color: var(--md-sys-color-secondary-container);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+}
+
+/**
+ * Local navigation & mobile outline dropdown
+ * -------------------------------------------------------------------------- */
+
+.VPLocalNav {
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.VPLocalNav::before {
+  background-color: var(--md-sys-color-surface);
+  backdrop-filter: none;
+}
+
+.VPLocalNav .container {
+  padding: 6px 12px;
+}
+
+.VPLocalNav .container .menu,
+.VPLocalNav .container .VPLocalNavOutlineDropdown > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  line-height: 1;
+  transition:
+    color var(--md-sys-motion-duration-short4)
+      var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short4)
+      var(--md-sys-motion-easing-standard);
+}
+
+.VPLocalNav .container .menu:hover,
+.VPLocalNav .container .VPLocalNavOutlineDropdown > button:hover {
+  color: var(--md-sys-color-on-surface);
+}
+
+.VPLocalNav .container .VPLocalNavOutlineDropdown > button.open {
+  color: var(--md-sys-color-on-secondary-container);
+  background-color: var(--md-sys-color-secondary-container);
+}
+
+.VPLocalNav .container .menu .menu-icon {
+  margin-inline-end: 4px;
+  font-size: 16px;
+}
+
+.VPLocalNavOutlineDropdown .items {
+  top: calc(100% + 6px);
+  gap: 0;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-medium);
+  background-color: var(--md-sys-color-surface-container);
+  box-shadow: var(--vp-shadow-3);
+}
+
+.VPLocalNavOutlineDropdown .header {
+  padding: 8px 8px 6px;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  background-color: transparent;
+}
+
+.VPLocalNavOutlineDropdown .top-link {
+  display: block;
+  padding: 8px 14px;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-primary);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  line-height: 20px;
+}
+
+.VPLocalNavOutlineDropdown .outline {
+  padding: 8px;
+  background-color: transparent;
+}
+
+.VPLocalNavOutlineDropdown .outline-link {
+  margin: 2px 0;
+  padding: 8px 14px;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  font-weight: var(--md-sys-typescale-body-medium-weight);
+  line-height: 20px;
+  transition:
+    color var(--md-sys-motion-duration-short4)
+      var(--md-sys-motion-easing-standard),
+    background-color var(--md-sys-motion-duration-short4)
+      var(--md-sys-motion-easing-standard);
+}
+
+.VPLocalNavOutlineDropdown .outline-link:hover {
+  color: var(--md-sys-color-on-surface);
+}
+
+.VPLocalNavOutlineDropdown .outline-link.active,
+.VPLocalNavOutlineDropdown .outline-link.active:hover {
+  color: var(--md-sys-color-on-secondary-container);
+  background-color: var(--md-sys-color-secondary-container);
+  font-weight: var(--md-sys-typescale-label-large-weight);
 }
 
 .VPDocFooter .VPLastUpdated {
@@ -1216,6 +1342,10 @@ mjx-container[jax='SVG'][display='true'] {
 .note-index-card,
 .VPDocFooter .pager-link,
 .VPDocAsideOutline .outline-link,
+.VPLocalNav .container .menu,
+.VPLocalNav .container .VPLocalNavOutlineDropdown > button,
+.VPLocalNavOutlineDropdown .top-link,
+.VPLocalNavOutlineDropdown .outline-link,
 .VPSwitch,
 button.copy {
   position: relative;
@@ -1234,6 +1364,10 @@ button.copy {
 .note-index-card::after,
 .VPDocFooter .pager-link::after,
 .VPDocAsideOutline .outline-link::after,
+.VPLocalNav .container .menu::after,
+.VPLocalNav .container .VPLocalNavOutlineDropdown > button::after,
+.VPLocalNavOutlineDropdown .top-link::after,
+.VPLocalNavOutlineDropdown .outline-link::after,
 .VPSwitch::after,
 button.copy::after {
   content: '';
@@ -1259,6 +1393,10 @@ button.copy::after {
 .note-index-card:hover::after,
 .VPDocFooter .pager-link:hover::after,
 .VPDocAsideOutline .outline-link:hover::after,
+.VPLocalNav .container .menu:hover::after,
+.VPLocalNav .container .VPLocalNavOutlineDropdown > button:hover::after,
+.VPLocalNavOutlineDropdown .top-link:hover::after,
+.VPLocalNavOutlineDropdown .outline-link:hover::after,
 .VPSwitch:hover::after,
 button.copy:hover::after {
   opacity: var(--md-sys-state-hover-opacity);
@@ -1276,6 +1414,10 @@ button.copy:hover::after {
 .note-index-card:focus-visible::after,
 .VPDocFooter .pager-link:focus-visible::after,
 .VPDocAsideOutline .outline-link:focus-visible::after,
+.VPLocalNav .container .menu:focus-visible::after,
+.VPLocalNav .container .VPLocalNavOutlineDropdown > button:focus-visible::after,
+.VPLocalNavOutlineDropdown .top-link:focus-visible::after,
+.VPLocalNavOutlineDropdown .outline-link:focus-visible::after,
 .VPSwitch:focus-visible::after,
 button.copy:focus-visible::after {
   opacity: var(--md-sys-state-focus-opacity);
@@ -1293,6 +1435,10 @@ button.copy:focus-visible::after {
 .note-index-card:active::after,
 .VPDocFooter .pager-link:active::after,
 .VPDocAsideOutline .outline-link:active::after,
+.VPLocalNav .container .menu:active::after,
+.VPLocalNav .container .VPLocalNavOutlineDropdown > button:active::after,
+.VPLocalNavOutlineDropdown .top-link:active::after,
+.VPLocalNavOutlineDropdown .outline-link:active::after,
 .VPSwitch:active::after,
 button.copy:active::after {
   opacity: var(--md-sys-state-pressed-opacity);

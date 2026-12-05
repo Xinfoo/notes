@@ -22,6 +22,11 @@ const rippleSelector = [
   '.VPFeature',
   '.note-index-card',
   '.VPDocFooter .pager-link',
+  '.VPDocAsideOutline .outline-link',
+  '.VPLocalNav .menu',
+  '.VPLocalNavOutlineDropdown > button',
+  '.VPLocalNavOutlineDropdown .top-link',
+  '.VPLocalNavOutlineDropdown .outline-link',
   '.VPSwitch',
   'button.copy'
 ].join(',')
